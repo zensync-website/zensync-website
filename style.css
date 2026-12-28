@@ -9,3 +9,13 @@
 .showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:25px}
 .showcase-grid img{width:100%;height:260px;object-fit:cover;border-radius:14px;box-shadow:0 8px 24px #1232}
 @media(max-width:700px){.brand img{width:150px}.hero-photo img{height:240px}.showcase-grid{grid-template-columns:1fr}.showcase-grid img{height:auto}}
+
+.enquiry{max-width:900px}.enquiry h2{margin-bottom:8px}
+#enquiry-form{margin-top:25px;padding:28px;background:#f2faff;border:1px solid #dcecf5;border-radius:16px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#enquiry-form label{display:block;color:#18324d;letter-spacing:0;font-size:15px}
+#enquiry-form label span{display:block;font-weight:700;margin-bottom:7px}
+#enquiry-form input,#enquiry-form select,#enquiry-form textarea{width:100%;padding:12px;border:1px solid #cbdbe6;border-radius:7px;background:white;font:inherit;color:#18324d}
+.message-label{margin-top:18px}.submit-btn{margin-top:18px;padding:13px 20px;border:0;border-radius:7px;background:#0752a6;color:white;font-weight:bold;font-size:16px;cursor:pointer}
+.form-note{font-size:13px;color:#65788b!important;margin-bottom:0}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}#enquiry-form{padding:18px}}
