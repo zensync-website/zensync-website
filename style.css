@@ -68,3 +68,9 @@ footer{border-top:4px solid transparent;border-image:linear-gradient(90deg,var(-
 .photo-viewer .viewer-close{position:absolute;top:18px;right:24px;border:0;border-radius:50%;width:46px;height:46px;background:#fff;color:#102b46;font-size:30px;line-height:1;cursor:pointer}
 .photo-viewer .viewer-caption{position:absolute;bottom:18px;left:10px;right:10px;text-align:center;color:#fff;font-size:14px}
 @media(max-width:600px){.photo-viewer{padding:14px}.photo-viewer img{max-width:96vw;max-height:80vh}.photo-viewer .viewer-close{top:12px;right:12px}}
+
+/* Larger company logo in the top navigation */
+nav{min-height:100px}
+.brand img{width:235px;max-height:82px}
+@media(max-width:760px){nav{min-height:88px;gap:12px}.brand img{width:190px;max-height:68px}}
+@media(max-width:480px){nav{min-height:80px}.brand img{width:165px;max-height:60px}}
