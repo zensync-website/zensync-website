@@ -5,3 +5,22 @@ document.getElementById('enquiry-form').addEventListener('submit', function(e) {
  const msg = ['POS Enquiry - Zensync One Resources','Name: '+d.get('name'),'Business: '+d.get('business'),'Business type: '+d.get('type'),'Interested in: '+d.get('interest'),'Message: '+(d.get('message') || 'Not provided')].join('\\n');
  window.open('https://wa.me/601125963365?text='+encodeURIComponent(msg), '_blank');
 });
+
+// Open product photos in a full-screen viewer when clicked.
+(function(){
+ const viewer=document.createElement('div');
+ viewer.className='photo-viewer'; viewer.setAttribute('role','dialog'); viewer.setAttribute('aria-modal','true'); viewer.setAttribute('aria-label','Enlarged product photo');
+ viewer.innerHTML='<button class="viewer-close" type="button" aria-label="Close photo">&times;</button><img alt=""><div class="viewer-caption"></div>';
+ document.body.appendChild(viewer);
+ const large=viewer.querySelector('img'), caption=viewer.querySelector('.viewer-caption');
+ function close(){viewer.classList.remove('is-open');large.src='';document.body.style.overflow='';}
+ document.querySelectorAll('.product-gallery figure').forEach(fig=>{
+   const img=fig.querySelector('img'); if(!img)return;
+   img.setAttribute('tabindex','0'); img.setAttribute('role','button'); img.setAttribute('aria-label','View larger: '+img.alt);
+   function open(){large.src=img.src;large.alt=img.alt;caption.textContent=fig.querySelector('figcaption')?.textContent||img.alt;viewer.classList.add('is-open');document.body.style.overflow='hidden';viewer.querySelector('.viewer-close').focus();}
+   img.addEventListener('click',open); img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ });
+ viewer.querySelector('.viewer-close').addEventListener('click',close);
+ viewer.addEventListener('click',e=>{if(e.target===viewer)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('is-open'))close();});
+})();
